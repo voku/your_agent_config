@@ -664,7 +664,7 @@ ${config.syncEnabledPhases.length > 0 ? `
 This project follows these SYNC phases:
 
 ${config.syncEnabledPhases.map(phaseKey => {
-  const phase = SYNC_FRAMEWORK.phases.find(p => p.key === phaseKey);
+  const phase = SYNC_FRAMEWORK?.phases.find(p => p.key === phaseKey);
   if (!phase) return '';
   return `#### ${phase.emoji} ${phase.name} – ${phase.description}
 
@@ -685,7 +685,7 @@ These agents represent clear, non-overlapping roles in the development process:
 | Agent | Role | Responsibilities |
 |-------|------|------------------|
 ${config.syncEnabledAgents.map(agentKey => {
-  const agent = SYNC_FRAMEWORK.agents.find(a => a.key === agentKey);
+  const agent = SYNC_FRAMEWORK?.agents.find(a => a.key === agentKey);
   if (!agent) return '';
   return `| **${agent.name}** | ${agent.role} | ${agent.responsibilities.join('; ')} |`;
 }).join('\n')}
@@ -698,7 +698,7 @@ ${config.syncEnabledMandates.length > 0 ? `
 These mandates are enforced constraints that every phase must comply with:
 
 ${config.syncEnabledMandates.map(mandateKey => {
-  const mandate = SYNC_FRAMEWORK.mandates.find(m => m.key === mandateKey);
+  const mandate = SYNC_FRAMEWORK?.mandates.find(m => m.key === mandateKey);
   if (!mandate) return '';
   return `#### ${mandate.name}
 
@@ -1420,9 +1420,9 @@ INSTRUCTIONS:
                       onClick={() => {
                         setConfig(prev => ({
                           ...prev,
-                          syncEnabledPhases: SYNC_FRAMEWORK.phases.map(p => p.key),
-                          syncEnabledAgents: SYNC_FRAMEWORK.agents.map(a => a.key),
-                          syncEnabledMandates: SYNC_FRAMEWORK.mandates.map(m => m.key)
+                          syncEnabledPhases: SYNC_FRAMEWORK?.phases.map(p => p.key) ?? prev.syncEnabledPhases,
+                          syncEnabledAgents: SYNC_FRAMEWORK?.agents.map(a => a.key) ?? prev.syncEnabledAgents,
+                          syncEnabledMandates: SYNC_FRAMEWORK?.mandates.map(m => m.key) ?? prev.syncEnabledMandates
                         }));
                       }}
                       className="flex-1"
